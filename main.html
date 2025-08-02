@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-rendering The Killing Times - A Story in Maps</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(45deg, #8b4513 0%, #a0522d 25%, #cd853f 50%, #daa520 75%, #b8860b 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Vintage paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(160, 82, 45, 0.1) 0%, transparent 50%),
+                linear-gradient(90deg, transparent 0%, rgba(205, 133, 63, 0.05) 50%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .atlas-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+        }
+
+        /* Scroll-like parchment design */
+        .story-scroll {
+            background: linear-gradient(135deg, #f4f1e8 0%, #f0ead6 50%, #ede4d0 100%);
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.5),
+                inset 0 -1px 0 rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Aged paper edges */
+        .story-scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at top left, rgba(139, 69, 19, 0.15) 0%, transparent 30%),
+                radial-gradient(ellipse at top right, rgba(160, 82, 45, 0.1) 0%, transparent 30%),
+                radial-gradient(ellipse at bottom left, rgba(139, 69, 19, 0.1) 0%, transparent 30%),
+                radial-gradient(ellipse at bottom right, rgba(205, 133, 63, 0.15) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        /* Decorative border patterns */
+        .story-scroll::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 3px solid rgba(139, 69, 19, 0.3);
+            border-radius: 15px;
+            background: 
+                linear-gradient(0deg, transparent 24%, rgba(139, 69, 19, 0.1) 25%, rgba(139, 69, 19, 0.1) 26%, transparent 27%, transparent 74%, rgba(139, 69, 19, 0.1) 75%, rgba(139, 69, 19, 0.1) 76%, transparent 77%),
+                linear-gradient(90deg, transparent 24%, rgba(139, 69, 19, 0.1) 25%, rgba(139, 69, 19, 0.1) 26%, transparent 27%, transparent 74%, rgba(139, 69, 19, 0.1) 75%, rgba(139, 69, 19, 0.1) 76%, transparent 77%);
+            pointer-events: none;
+        }
+
+        /* Chapter markers */
+        .chapter-marker {
+            position: absolute;
+            left: -20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #8b4513 0%, #654321 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f4f1e8;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        /* Title page */
+        .title-page {
+            padding: 80px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(205, 133, 63, 0.1) 100%);
+            position: relative;
+            border-bottom: 5px double rgba(139, 69, 19, 0.3);
+        }
+
+        .title-page h1 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 4em;
+            color: #654321;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .title-page .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: #8b4513;
+            font-style: italic;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .title-page .subtitle::before,
+        .title-page .subtitle::after {
+            content: '❦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cd853f;
+            font-size: 0.8em;
+        }
+
+        .title-page .subtitle::before {
+            left: -50px;
+        }
+
+        .title-page .subtitle::after {
+            right: -50px;
+        }
+
+        .illuminated-letter {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 3em;
+            color: #8b4513;
+            float: left;
+            line-height: 0.8;
+            margin: 5px 8px 0 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Story sections */
+        .story-section {
+            padding: 60px;
+            position: relative;
+            margin-bottom: 40px;
+            border-bottom: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .story-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            color: #654321;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #cd853f, transparent);
+        }
+
+        .section-title::before {
+            left: -120px;
+        }
+
+        .section-title::after {
+            right: -120px;
+        }
+
+        /* Map illustration */
+        .map-illustration {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+            align-items: center;
+        }
+
+        .ancient-map {
+            position: relative;
+            background: radial-gradient(ellipse at center, #87ceeb 0%, #4682b4 100%);
+            border-radius: 50px;
+            padding: 40px;
+            box-shadow: 
+                inset 0 5px 20px rgba(0,0,0,0.2),
+                0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid #8b4513;
+        }
+
+        .ancient-map::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px dashed rgba(139, 69, 19, 0.4);
+            border-radius: 40px;
+        }
+
+        .nsw-landmass {
+            width: 200px;
+            height: 240px;
+            background: linear-gradient(135deg, #228b22 0%, #32cd32 50%, #9acd32 100%);
+            border-radius: 30px 70px 20px 40px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .nsw-landmass::after {
+            content: 'Dharawal Country';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            color: #654321;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .sacred-site {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #cd853f 0%, #8b4513 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        .compass-rose {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #daa520 0%, #b8860b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: #654321;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Story text blocks */
+        .story-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #3e2723;
+            text-align: justify;
+            column-count: 2;
+            column-gap: 40px;
+            column-rule: 1px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            break-inside: avoid;
+        }
+
+        .detail-box {
+            background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            border: 2px solid rgba(139, 69, 19, 0.3);
+        }
+
+        .detail-box h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5em;
+            color: #3e2723;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .detail-list {
+            list-style: none;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .detail-list li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .detail-list li::before {
+            content: '❦';
+            position: absolute;
+            left: 0;
+            color: #654321;
+        }
+
+        /* Illustrated elements */
+        .ship-voyage {
+            text-align: center;
+            margin: 40px 0;
+            padding: 40px;
+            background: linear-gradient(180deg, #87ceeb 0%, #b0e0e6 100%);
+            border-radius: 20px;
+            position: relative;
+            border: 3px solid rgba(139, 69, 19, 0.3);
+        }
+
+        .ship-vessel {
+            font-size: 8em;
+            margin-bottom: 20px;
+            filter: sepia(50%) hue-rotate(20deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .wave-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: 
+                radial-gradient(ellipse 100px 20px at 0px 15px, transparent 40%, rgba(70, 130, 180, 0.3) 41%, rgba(70, 130, 180, 0.3) 59%, transparent 60%),
+                radial-gradient(ellipse 100px 20px at 50px 15px, transparent 40%, rgba(70, 130, 180, 0.2) 41%, rgba(70, 130, 180, 0.2) 59%, transparent 60%);
+            animation: waves 3s linear infinite;
+        }
+
+        @keyframes waves {
+            0% { background-position: 0px 0px, 50px 0px; }
+            100% { background-position: 100px 0px, 150px 0px; }
+        }
+
+        /* Memory keeper section */
+        .memory-keeper {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 40px;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(160, 82, 45, 0.1) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .sacred-fire {
+            position: relative;
+            background: radial-gradient(ellipse at bottom, #cd853f 0%, rgba(205, 133, 63, 0.3) 100%);
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(205, 133, 63, 0.5);
+        }
+
+        .fire-icon {
+            font-size: 4em;
+            animation: flicker 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+            100% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+        }
+
+        /* Final scroll */
+        .epilogue {
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(135deg, rgba(218, 165, 32, 0.1) 0%, rgba(184, 134, 11, 0.1) 100%);
+            border-top: 3px double rgba(139, 69, 19, 0.3);
+        }
+
+        .epilogue h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2em;
+            color: #654321;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 1.2em;
+            color: #8b4513;
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .story-text {
+                column-count: 1;
+            }
+            
+            .map-illustration {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .memory-keeper {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title-page h1 {
+                font-size: 2.5em;
+            }
+            
+            .story-section {
+                padding: 40px 30px;
+            }
+            
+            .section-title::before,
+            .section-title::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="atlas-container">
+        <div class="story-scroll">
+            <!-- Title Page -->
+            <div class="title-page">
+                <h1>Re-rendering The Killing Times</h1>
+                <div class="subtitle">A Cartographic Tale of Memory & Truth</div>
+                <p style="font-size: 1.2em; color: #8b4513; margin-top: 40px; font-style: italic;">
+                    "Centering Indigenous place names and cultural context"
+                </p>
+            </div>
+
+            <!-- Chapter I: The Land Remembers -->
+            <div class="story-section">
+                <div class="chapter-marker">I</div>
+                <h2 class="section-title">The Land Remembers</h2>
+                
+                <div class="map-illustration">
+                    <div class="story-text">
+                        <p><span class="illuminated-letter">I</span>n the ancient cartographies of this continent, long before colonial ink stained the parchment of official records, the land itself held memory. Each ridge, each waterway, each sacred site carried stories passed down through countless generations.</p>
+                        
+                        <p>Here, in what colonizers would later name New South Wales, lies Dharawal Country—a place where the footsteps of ancestors still echo through time, where the very earth bears witness to both beauty and tragedy.</p>
+                    </div>
+                    
+                    <div class="ancient-map">
+                        <div class="compass-rose">⊕</div>
+                        <div class="nsw-landmass">
+                            <div class="sacred-site">
+                                <svg viewBox="0 0 24 24" fill="#f4f1e8" width="30" height="30">
+                                    <path d="M12.5 2C11.7 2 11 2.7 11 3.5S11.7 5 12.5 5 14 4.3 14 3.5 13.3 2 12.5 2M14.5 6C13.7 6 13 6.7 13 7.5S13.7 9 14.5 9 16 8.3 16 7.5 15.3 6 14.5 6M10.5 6C9.7 6 9 6.7 9 7.5S9.7 9 10.5 9 12 8.3 12 7.5 11.3 6 10.5 6M12.5 10C11.1 10 10 11.1 10 12.5C10 13.9 11.1 15 12.5 15S15 13.9 15 12.5C15 11.1 13.9 10 12.5 10"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <h4>The Dharawal Massacre at Appin</h4>
+                    <ul class="detail-list">
+                        <li><strong>When the seasons turned:</strong> 17th day of April, in the year 1816</li>
+                        <li><strong>Lives lost to violence:</strong> Approximately 16 Aboriginal souls</li>
+                        <li><strong>The colonial marking:</strong> Appin, New South Wales</li>
+                        <li><strong>The true name:</strong> Dharawal Country, eternal and enduring</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Chapter II: Ships and Shadows -->
+            <div class="story-section">
+                <div class="chapter-marker">II</div>
+                <h2 class="section-title">Ships and Shadows</h2>
+                
+                <div class="ship-voyage">
+                    <div class="ship-vessel">⛵</div>
+                    <div class="wave-pattern"></div>
+                </div>
+                
+                <div class="story-text">
+                    <p><span class="illuminated-letter">A</span>cross distant oceans came vessels bearing not just settlers, but systems of documentation that would attempt to erase Indigenous presence from the very maps they drew. The archives they created, the place names they imposed, the stories they chose to tell—all became tools of a particular kind of cartographic conquest.</p>
+                    
+                    <p>But why must we re-render these tales? The colonial chronicles speak through "The Killing Times," marking violence with red dots on digital maps, reducing sacred Country to mere coordinates, flattening the rich cultural context into abstract data points that float divorced from the living landscapes they claim to represent.</p>
+                    
+                    <p>Indigenous oral histories, the true names of places, the continuing relationship between Country and community—these remain largely absent from such mappings, creating dangerous gaps in our understanding of both past and present.</p>
+                </div>
+            </div>
+
+            <!-- Chapter III: Country Holds Memory -->
+            <div class="story-section">
+                <div class="chapter-marker">III</div>
+                <h2 class="section-title">Country Holds Memory</h2>
+                
+                <div class="memory-keeper">
+                    <div class="story-text">
+                        <p><span class="illuminated-letter">L</span>ong before Governor Macquarie's orders sent soldiers into the Hawkesbury-Nepean region, Dharawal Country existed as a complete world—a landscape of law, ceremony, family, and deep ecological knowledge.</p>
+                        
+                        <p>The massacre that occurred in April 1816 was not an isolated incident but part of the broader frontier wars, where Indigenous camps became targets under colonial military strategy. Yet Country remembers not just the violence, but the thousands of years of care, knowledge, and connection that preceded it.</p>
+                        
+                        <p>This is why the work of re-rendering matters: it refuses to let violence be the only story, while simultaneously refusing to let violence be forgotten or minimized through sanitized colonial terminology.</p>
+                    </div>
+                    
+                    <div class="sacred-fire">
+                        <div class="fire-icon">🔥</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter IV: Data is Not Neutral -->
+            <div class="story-section">
+                <div class="chapter-marker">IV</div>
+                <h2 class="section-title">The Truth of Numbers</h2>
+                
+                <div class="story-text">
+                    <p><span class="illuminated-letter">T</span>o speak of data as neutral is to perpetuate a dangerous fiction. Every dataset carries within it the worldview of its creators, the biases of its collection methods, the silences of its omissions.</p>
+                    
+                    <p>This re-rendering resists the reduction of violence to mere numbers. By centering Dharawal Country and weaving narrative context throughout, it responds directly to the limitations of projects like "The Killing Times" and calls for Indigenous-led data practices that honor both the complexity of historical trauma and the ongoing vitality of Indigenous knowledge systems.</p>
+                    
+                    <p>The red dots on colonial maps cannot capture the songs that still carry the names of places, the ceremonies that maintain connection to Country, or the ways that Indigenous communities continue to hold memory across generations of attempted erasure.</p>
+                </div>
+
+                <div class="detail-box" style="background: linear-gradient(135deg, #cd853f 0%, #daa520 100%);">
+                    <h4>Toward Indigenous Cartographies</h4>
+                    <ul class="detail-list">
+                        <li>Honor Indigenous place names and their meanings</li>
+                        <li>Include oral histories alongside archival sources</li>
+                        <li>Recognize ongoing Indigenous presence and sovereignty</li>
+                        <li>Challenge colonial frameworks of data collection</li>
+                        <li>Support Indigenous-led research and storytelling</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Epilogue -->
+            <div class="epilogue">
+                <h3>A Living Atlas</h3>
+                <p style="font-size: 1.2em; line-height: 1.8; color: #3e2723; max-width: 800px; margin: 0 auto;">
+                    This re-rendering is not an ending but a beginning—an invitation to see mapping not as a neutral act of documentation, but as a powerful tool for either perpetuating harm or fostering understanding. May it serve as one thread in the larger tapestry of decolonizing knowledge and honoring the enduring presence of Indigenous peoples on their Country.
+                </p>
+                
+                <div class="signature">
+                    ✦ Rendered with respect for Country and Community ✦<br>
+                    <em>Data source: The Killing Times - The Guardian (2019)</em>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
