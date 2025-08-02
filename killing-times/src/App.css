@@ -1,0 +1,281 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Crimson Text', serif;
+  background: linear-gradient(
+    45deg,
+    #8b4513 0%,
+    #a0522d 25%,
+    #cd853f 50%,
+    #daa520 75%,
+    #b8860b 100%
+  );
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Vintage paper texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      circle at 25% 25%,
+      rgba(139, 69, 19, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 75% 75%,
+      rgba(160, 82, 45, 0.1) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(205, 133, 63, 0.05) 50%,
+      transparent 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.story-scroll::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      ellipse at top left,
+      rgba(139, 69, 19, 0.15) 0%,
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at top right,
+      rgba(160, 82, 45, 0.1) 0%,
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(139, 69, 19, 0.1) 0%,
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(205, 133, 63, 0.15) 0%,
+      transparent 30%
+    );
+  pointer-events: none;
+}
+
+.story-scroll::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border: 3px solid rgba(139, 69, 19, 0.3);
+  border-radius: 15px;
+  background: linear-gradient(
+      0deg,
+      transparent 24%,
+      rgba(139, 69, 19, 0.1) 25%,
+      rgba(139, 69, 19, 0.1) 26%,
+      transparent 27%,
+      transparent 74%,
+      rgba(139, 69, 19, 0.1) 75%,
+      rgba(139, 69, 19, 0.1) 76%,
+      transparent 77%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 24%,
+      rgba(139, 69, 19, 0.1) 25%,
+      rgba(139, 69, 19, 0.1) 26%,
+      transparent 27%,
+      transparent 74%,
+      rgba(139, 69, 19, 0.1) 75%,
+      rgba(139, 69, 19, 0.1) 76%,
+      transparent 77%
+    );
+  pointer-events: none;
+}
+
+.title-page .subtitle::before,
+.title-page .subtitle::after {
+  content: '❦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cd853f;
+  font-size: 0.8em;
+}
+
+.title-page .subtitle::before {
+  left: -50px;
+}
+
+.title-page .subtitle::after {
+  right: -50px;
+}
+
+.section-title::before,
+.section-title::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cd853f, transparent);
+}
+
+.section-title::before {
+  left: -120px;
+}
+
+.section-title::after {
+  right: -120px;
+}
+
+.ancient-map::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 2px dashed rgba(139, 69, 19, 0.4);
+  border-radius: 40px;
+}
+
+.nsw-landmass::after {
+  content: 'Dharawal Country';
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: 1.1em;
+  color: #654321;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.detail-list li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 25px;
+}
+
+.detail-list li::before {
+  content: '❦';
+  position: absolute;
+  left: 0;
+  color: #654321;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes waves {
+  0% {
+    background-position: 0px 0px, 50px 0px;
+  }
+  100% {
+    background-position: 100px 0px, 150px 0px;
+  }
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.1) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .story-text {
+    column-count: 1;
+  }
+
+  .map-illustration {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .memory-keeper {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .title-page h1 {
+    font-size: 2.5em;
+  }
+
+  .story-section {
+    padding: 40px 30px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    display: none;
+  }
+}
+
+.illuminated-letter {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 3em;
+  color: #8b4513;
+  float: left;
+  line-height: 0.8;
+  margin: 5px 8px 0 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.story-text p {
+  margin-bottom: 20px;
+  break-inside: avoid;
+}
+
+.detail-box h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5em;
+  color: #3e2723;
+  margin-bottom: 15px;
+  text-align: center;
+}
