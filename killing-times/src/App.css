@@ -4,8 +4,21 @@
   box-sizing: border-box;
 }
 
+/* Touch-friendly interactions */
+@media (hover: none) and (pointer: coarse) {
+  .compass-rose,
+  .sacred-site,
+  .fire-icon {
+    transform: scale(1.1);
+  }
+  
+  .story-section {
+    margin-bottom: 30px;
+  }
+}
+
 body {
-  font-family: 'Crimson Text', serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   background: linear-gradient(
     45deg,
     #8b4513 0%,
@@ -17,6 +30,8 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 /* Vintage paper texture overlay */
@@ -226,7 +241,175 @@ body::before {
   }
 }
 
-@media (max-width: 1024px) {
+/* Mobile-first responsive design */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .story-text {
+    column-count: 1;
+    font-size: 1.1em;
+    column-gap: 0;
+    column-rule: none;
+    padding: 0 10px;
+  }
+
+  .map-illustration {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .memory-keeper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .title-page h1 {
+    font-size: 2em;
+    padding: 0 15px;
+  }
+
+  .story-section {
+    padding: 20px 15px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    display: none;
+  }
+
+  .title-page .subtitle::before,
+  .title-page .subtitle::after {
+    display: none;
+  }
+
+  .detail-box {
+    margin: 15px 0;
+    padding: 20px 15px;
+  }
+
+  .ancient-map {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .nsw-landmass {
+    width: 120px;
+    height: 140px;
+  }
+
+  .sacred-fire {
+    width: 100px;
+    height: 100px;
+  }
+
+  .fire-icon {
+    font-size: 2.5em;
+  }
+
+  .ship-vessel {
+    font-size: 4em;
+  }
+
+  .compass-rose {
+    width: 40px;
+    height: 40px;
+    font-size: 1em;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .story-text {
+    column-count: 1;
+    font-size: 1.2em;
+    column-gap: 0;
+    column-rule: none;
+  }
+
+  .map-illustration {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .memory-keeper {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .title-page h1 {
+    font-size: 2.5em;
+  }
+
+  .story-section {
+    padding: 30px 20px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    display: none;
+  }
+
+  .title-page .subtitle::before,
+  .title-page .subtitle::after {
+    display: none;
+  }
+}
+
+/* Landscape orientation for mobile devices */
+@media (max-height: 600px) and (orientation: landscape) {
+  body {
+    font-size: 14px;
+  }
+
+  .story-scroll {
+    padding: 10px;
+  }
+
+  .story-section {
+    padding: 15px 20px;
+  }
+
+  .title-page h1 {
+    font-size: 2.2em;
+  }
+
+  .story-text {
+    column-count: 2;
+    column-gap: 30px;
+    font-size: 1em;
+  }
+
+  .map-illustration {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .memory-keeper {
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+  }
+
+  .detail-box {
+    padding: 15px;
+    margin: 10px 0;
+  }
+
+  .ancient-map {
+    padding: 15px;
+  }
+
+  .ship-vessel {
+    font-size: 3em;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
   .story-text {
     column-count: 1;
   }
@@ -242,24 +425,10 @@ body::before {
   }
 }
 
-@media (max-width: 768px) {
-  .title-page h1 {
-    font-size: 2.5em;
-  }
-
-  .story-section {
-    padding: 40px 30px;
-  }
-
-  .section-title::before,
-  .section-title::after {
-    display: none;
-  }
-}
-
 .illuminated-letter {
-  font-family: 'UnifrakturMaguntia', cursive;
-  font-size: 3em;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(2em, 5vw, 3em);
+  font-weight: bold;
   color: #8b4513;
   float: left;
   line-height: 0.8;
@@ -273,8 +442,9 @@ body::before {
 }
 
 .detail-box h4 {
-  font-family: 'Cinzel', serif;
-  font-size: 1.5em;
+  font-family: 'Georgia', serif;
+  font-size: clamp(1.2em, 3vw, 1.5em);
+  font-weight: bold;
   color: #3e2723;
   margin-bottom: 15px;
   text-align: center;

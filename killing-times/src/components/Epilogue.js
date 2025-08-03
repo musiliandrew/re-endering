@@ -22,29 +22,31 @@ const Epilogue = () => {
 const styles = {
   epilogue: {
     textAlign: 'center',
-    padding: '60px',
+    padding: 'clamp(30px, 6vw, 60px)',
     background:
       'linear-gradient(135deg, rgba(218, 165, 32, 0.1) 0%, rgba(184, 134, 11, 0.1) 100%)',
     borderTop: '3px double rgba(139, 69, 19, 0.3)',
   },
   h3: {
-    fontFamily: 'Cinzel, serif',
-    fontSize: '2em',
+    fontFamily: 'Georgia, serif',
+    fontSize: 'clamp(1.5em, 3.5vw, 2em)',
+    fontWeight: 'bold',
     color: '#654321',
-    marginBottom: '30px',
+    marginBottom: 'clamp(20px, 4vw, 30px)',
   },
   text: {
-    fontSize: '1.2em',
-    lineHeight: 1.8,
+    fontSize: 'clamp(1em, 2.5vw, 1.2em)',
+    lineHeight: 1.7,
     color: '#3e2723',
     maxWidth: '800px',
     margin: '0 auto',
+    padding: '0 15px',
   },
   signature: {
-    fontFamily: 'UnifrakturMaguntia, cursive',
-    fontSize: '1.2em',
+    fontFamily: 'Georgia, serif',
+    fontSize: 'clamp(1em, 2.2vw, 1.2em)',
     color: '#8b4513',
-    marginTop: '40px',
+    marginTop: 'clamp(20px, 5vw, 40px)',
     fontStyle: 'italic',
   },
 };

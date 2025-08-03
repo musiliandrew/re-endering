@@ -16,7 +16,7 @@ const TitlePage = () => {
 
 const styles = {
   titlePage: {
-    padding: '80px 60px',
+    padding: 'clamp(30px, 8vw, 80px) clamp(15px, 6vw, 60px)',
     textAlign: 'center',
     background:
       'linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(205, 133, 63, 0.1) 100%)',
@@ -24,25 +24,26 @@ const styles = {
     borderBottom: '5px double rgba(139, 69, 19, 0.3)',
   },
   h1: {
-    fontFamily: 'UnifrakturMaguntia, cursive',
-    fontSize: '4em',
+    fontFamily: 'Georgia, "Times New Roman", serif',
+    fontSize: 'clamp(2em, 6vw, 4em)',
     color: '#654321',
-    marginBottom: '20px',
+    marginBottom: 'clamp(15px, 3vw, 20px)',
     textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
     lineHeight: 1.2,
+    fontWeight: 'bold',
   },
   subtitle: {
-    fontFamily: 'Cinzel, serif',
-    fontSize: '1.8em',
+    fontFamily: 'Georgia, serif',
+    fontSize: 'clamp(1.2em, 3.5vw, 1.8em)',
     color: '#8b4513',
     fontStyle: 'italic',
-    marginBottom: '40px',
+    marginBottom: 'clamp(20px, 5vw, 40px)',
     position: 'relative',
   },
   quote: {
-    fontSize: '1.2em',
+    fontSize: 'clamp(1em, 2.5vw, 1.2em)',
     color: '#8b4513',
-    marginTop: '40px',
+    marginTop: 'clamp(20px, 5vw, 40px)',
     fontStyle: 'italic',
   },
 };

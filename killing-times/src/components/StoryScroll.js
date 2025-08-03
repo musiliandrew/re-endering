@@ -199,18 +199,18 @@ const styles = {
   },
   mapIllustration: {
     display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '40px',
-    margin: '40px 0',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+    gap: 'clamp(20px, 5vw, 40px)',
+    margin: 'clamp(20px, 5vw, 40px) 0',
     alignItems: 'center',
   },
   storyText: {
-    fontSize: '1.3em',
-    lineHeight: 1.8,
+    fontSize: 'clamp(1.1em, 2.5vw, 1.3em)',
+    lineHeight: 1.7,
     color: '#3e2723',
-    textAlign: 'justify',
-    columnCount: 2,
-    columnGap: '40px',
+    textAlign: 'left',
+    columnCount: 'auto',
+    columnGap: '20px',
     columnRule: '1px solid rgba(139, 69, 19, 0.2)',
   },
   ancientMap: {
@@ -238,8 +238,8 @@ const styles = {
     boxShadow: '0 3px 10px rgba(0,0,0,0.3)',
   },
   nswLandmass: {
-    width: '200px',
-    height: '240px',
+    width: 'clamp(120px, 25vw, 200px)',
+    height: 'clamp(140px, 30vw, 240px)',
     background:
       'linear-gradient(135deg, #228b22 0%, #32cd32 50%, #9acd32 100%)',
     borderRadius: '30px 70px 20px 40px',
@@ -264,9 +264,9 @@ const styles = {
   },
   detailBox: {
     background: 'linear-gradient(135deg, #daa520 0%, #b8860b 100%)',
-    padding: '30px',
+    padding: 'clamp(15px, 4vw, 30px)',
     borderRadius: '15px',
-    margin: '30px 0',
+    margin: 'clamp(15px, 4vw, 30px) 0',
     boxShadow:
       '0 10px 25px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.3)',
     border: '2px solid rgba(139, 69, 19, 0.3)',
@@ -276,7 +276,7 @@ const styles = {
   },
   detailList: {
     listStyle: 'none',
-    fontSize: '1.2em',
+    fontSize: 'clamp(1em, 2.2vw, 1.2em)',
     lineHeight: 1.6,
   },
   shipVoyage: {
@@ -306,13 +306,13 @@ const styles = {
   },
   memoryKeeper: {
     display: 'grid',
-    gridTemplateColumns: '1fr 200px',
-    gap: '40px',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+    gap: 'clamp(20px, 5vw, 40px)',
     background:
       'linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(160, 82, 45, 0.1) 100%)',
-    padding: '40px',
+    padding: 'clamp(20px, 5vw, 40px)',
     borderRadius: '20px',
-    margin: '40px 0',
+    margin: 'clamp(20px, 5vw, 40px) 0',
     border: '2px solid rgba(139, 69, 19, 0.2)',
   },
   sacredFire: {

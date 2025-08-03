@@ -15,7 +15,8 @@ const styles = {
     margin: '0 auto',
     position: 'relative',
     zIndex: 2,
-    padding: '40px 20px',
+    padding: 'clamp(15px, 4vw, 40px) clamp(10px, 3vw, 20px)',
+    width: '100%',
   },
 };
 
